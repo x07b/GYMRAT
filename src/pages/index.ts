@@ -1,6 +1,4 @@
-export { Landing } from './Landing'
-export { SignIn } from './SignIn'
-export { SignUp } from './SignUp'
+export { Login } from './Login'
 export { Dashboard } from './Dashboard'
 export { Nutrition } from './Nutrition'
 export { Water } from './Water'

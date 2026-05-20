@@ -29,7 +29,7 @@ export function Workouts() {
   const todayWorkout = workoutSplits[selectedProgram as keyof typeof workoutSplits]?.[0] || null
 
   return (
-    <div className='min-h-screen bg-slate-900'>
+    <div className='min-h-screen bg-background'>
       <DashboardNav />
 
       {/* Main Content */}
@@ -39,7 +39,7 @@ export function Workouts() {
           <div className='flex items-center justify-between mb-12'>
             <div>
               <h1 className='text-4xl font-bold text-white mb-2'>Workout Tracker 💪</h1>
-              <p className='text-slate-400'>Track your exercises and progressive overload</p>
+              <p className='text-text-secondary'>Track your exercises and progressive overload</p>
             </div>
             <Button className='flex items-center gap-2'>
               <Plus size={20} />
@@ -57,7 +57,7 @@ export function Workouts() {
                   className={`p-6 text-center cursor-pointer transition-all ${
                     selectedProgram === program.id
                       ? 'ring-2 ring-blue-500 bg-blue-500/10'
-                      : 'hover:bg-slate-800'
+                      : 'hover:bg-white/15'
                   }`}
                   onClick={() => setSelectedProgram(program.id)}
                 >
@@ -72,10 +72,10 @@ export function Workouts() {
           {todayWorkout && (
             <GlassCard className='p-8 mb-12 bg-gradient-to-br from-blue-500/20 to-purple-500/20 border-blue-500/30'>
               <h2 className='text-2xl font-bold text-white mb-4'>Today's Focus: {todayWorkout.name}</h2>
-              <p className='text-slate-300 mb-4'>{todayWorkout.focus}</p>
+              <p className='text-text-secondary mb-4'>{todayWorkout.focus}</p>
               <div className='grid grid-cols-2 gap-4'>
                 <div>
-                  <p className='text-slate-400 text-sm'>Planned Exercises</p>
+                  <p className='text-text-secondary text-sm'>Planned Exercises</p>
                   <p className='text-3xl font-bold text-white'>{todayWorkout.exercises}</p>
                 </div>
                 <Button className='w-full'>Start Workout</Button>
@@ -98,7 +98,7 @@ export function Workouts() {
                 >
                   <p className='text-white font-semibold text-sm mb-2'>{split.day.slice(0, 3)}</p>
                   <p className='text-2xl mb-1'>{split.exercises > 0 ? '🏋️' : '😴'}</p>
-                  <p className='text-slate-300 text-xs font-semibold'>{split.name}</p>
+                  <p className='text-text-secondary text-xs font-semibold'>{split.name}</p>
                 </GlassCard>
               ))}
             </div>
@@ -147,14 +147,14 @@ export function Workouts() {
                   <div className='flex items-center justify-between'>
                     <div>
                       <h4 className='text-white font-semibold text-lg'>{workout.date}</h4>
-                      <p className='text-slate-400 text-sm'>{workout.exercises} exercises • {workout.difficulty}</p>
+                      <p className='text-text-secondary text-sm'>{workout.exercises} exercises • {workout.difficulty}</p>
                     </div>
                     <div className='text-right'>
                       <p className='text-2xl font-bold text-blue-400 flex items-center gap-2'>
                         <Flame size={24} className='text-orange-400' />
                         {workout.volume}
                       </p>
-                      <p className='text-xs text-slate-400'>volume</p>
+                      <p className='text-xs text-text-secondary'>volume</p>
                     </div>
                   </div>
                 </GlassCard>
@@ -168,19 +168,19 @@ export function Workouts() {
               <Dumbbell className='mx-auto mb-4 text-yellow-400' size={32} />
               <h4 className='text-white font-semibold mb-2'>Bench Press</h4>
               <p className='text-3xl font-bold text-yellow-400'>140kg</p>
-              <p className='text-xs text-slate-400 mt-2'>Personal Record</p>
+              <p className='text-xs text-text-secondary mt-2'>Personal Record</p>
             </GlassCard>
             <GlassCard className='p-8 text-center'>
               <Dumbbell className='mx-auto mb-4 text-orange-400' size={32} />
               <h4 className='text-white font-semibold mb-2'>Deadlift</h4>
               <p className='text-3xl font-bold text-orange-400'>200kg</p>
-              <p className='text-xs text-slate-400 mt-2'>Personal Record</p>
+              <p className='text-xs text-text-secondary mt-2'>Personal Record</p>
             </GlassCard>
             <GlassCard className='p-8 text-center'>
               <Dumbbell className='mx-auto mb-4 text-red-400' size={32} />
               <h4 className='text-white font-semibold mb-2'>Squat</h4>
               <p className='text-3xl font-bold text-red-400'>180kg</p>
-              <p className='text-xs text-slate-400 mt-2'>Personal Record</p>
+              <p className='text-xs text-text-secondary mt-2'>Personal Record</p>
             </GlassCard>
           </div>
         </div>

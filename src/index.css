@@ -16,18 +16,31 @@ body {
   @apply bg-background text-text-primary font-sans transition-colors duration-300;
 }
 
-/* Glass morphism effect */
+/* Cinematic background with gradient overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(ellipse at center, rgba(0, 122, 255, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Glass morphism effect for dark theme */
 .glass {
-  @apply bg-white/75 backdrop-blur-glass border border-white/20 rounded-lg shadow-glass;
+  @apply bg-white/10 backdrop-blur-glass border border-white/10 rounded-lg shadow-glass;
 }
 
 .glass-dark {
-  @apply bg-slate-950/75 backdrop-blur-glass border border-white/10 rounded-lg shadow-glass;
+  @apply bg-white/10 backdrop-blur-glass border border-white/10 rounded-lg shadow-glass;
 }
 
 /* Gradient text */
 .gradient-text {
-  @apply bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent;
+  @apply bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent;
 }
 
 /* Gradient button */
@@ -45,17 +58,6 @@ body {
   @apply transition-transform duration-300 hover:scale-105;
 }
 
-/* Dark mode */
-@media (prefers-color-scheme: dark) {
-  body {
-    @apply bg-slate-950 text-white;
-  }
-
-  .glass {
-    @apply bg-slate-900/75 border-slate-700/50;
-  }
-}
-
 /* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 8px;
@@ -67,16 +69,16 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-slate-300 rounded-full;
+  @apply bg-white/10 rounded-full;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-slate-400;
+  @apply bg-white/20;
 }
 
 /* Loading skeleton */
 .skeleton {
-  @apply bg-slate-200 rounded-lg animate-pulse;
+  @apply bg-white/5 rounded-lg animate-pulse;
 }
 
 /* Responsive grid */

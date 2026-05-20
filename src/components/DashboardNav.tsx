@@ -13,14 +13,18 @@ const navItems = [
   { href: '/checkin', label: 'Check-in', icon: '✅' },
 ]
 
-export function DashboardNav() {
+interface DashboardNavProps {
+  onLogout?: () => void
+}
+
+export function DashboardNav({ onLogout }: DashboardNavProps) {
   const [isOpen, setIsOpen] = useState(false)
   const location = useLocation()
 
   return (
     <>
       {/* Desktop Sidebar */}
-      <nav className='hidden md:fixed left-0 top-0 h-screen w-64 glass-dark p-6 flex flex-col border-r border-slate-700 overflow-y-auto'>
+      <nav className='hidden md:fixed left-0 top-0 h-screen w-64 bg-white/10 backdrop-blur-glass p-6 flex flex-col border-r border-white/10 overflow-y-auto'>
         <Link to='/dashboard' className='flex items-center gap-2 font-bold text-2xl gradient-text mb-8'>
           ⚡ GainAI
         </Link>
@@ -34,7 +38,7 @@ export function DashboardNav() {
                 'flex items-center gap-3 px-4 py-3 rounded-lg transition-smooth',
                 location.pathname === item.href
                   ? 'bg-gradient-to-r from-blue-500 to-purple-600 text-white'
-                  : 'text-text-secondary hover:text-white hover:bg-slate-800'
+                  : 'text-text-secondary hover:text-white hover:bg-white/10'
               )}
             >
               <span className='text-xl'>{item.icon}</span>
@@ -43,20 +47,23 @@ export function DashboardNav() {
           ))}
         </div>
 
-        <div className='space-y-2 border-t border-slate-700 pt-4'>
+        <div className='space-y-2 border-t border-white/10 pt-4'>
           <Link
             to='/settings'
             className={cn(
               'flex items-center gap-3 px-4 py-3 rounded-lg transition-smooth',
               location.pathname === '/settings'
                 ? 'bg-gradient-to-r from-blue-500 to-purple-600 text-white'
-                : 'text-text-secondary hover:text-white hover:bg-slate-800'
+                : 'text-text-secondary hover:text-white hover:bg-white/10'
             )}
           >
             <Settings size={20} />
             Settings
           </Link>
-          <button className='w-full flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary hover:text-white hover:bg-slate-800 transition-smooth'>
+          <button
+            onClick={onLogout}
+            className='w-full flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary hover:text-white hover:bg-white/10 transition-smooth'
+          >
             <LogOut size={20} />
             Logout
           </button>
@@ -64,7 +71,7 @@ export function DashboardNav() {
       </nav>
 
       {/* Mobile Header */}
-      <div className='md:hidden fixed top-0 left-0 right-0 z-40 glass backdrop-blur-md border-b border-slate-700 p-4 flex items-center justify-between'>
+      <div className='md:hidden fixed top-0 left-0 right-0 z-40 bg-white/10 backdrop-blur-glass border-b border-white/10 p-4 flex items-center justify-between'>
         <Link to='/dashboard' className='flex items-center gap-2 font-bold text-xl gradient-text'>
           ⚡ GainAI
         </Link>
@@ -75,7 +82,7 @@ export function DashboardNav() {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className='md:hidden fixed top-16 left-0 right-0 z-30 glass-dark border-b border-slate-700 p-4 space-y-2'>
+        <div className='md:hidden fixed top-16 left-0 right-0 z-30 bg-white/10 backdrop-blur-glass border-b border-white/10 p-4 space-y-2'>
           {navItems.map((item) => (
             <Link
               key={item.href}
@@ -84,7 +91,7 @@ export function DashboardNav() {
                 'flex items-center gap-3 px-4 py-3 rounded-lg transition-smooth',
                 location.pathname === item.href
                   ? 'bg-gradient-to-r from-blue-500 to-purple-600 text-white'
-                  : 'text-text-secondary hover:text-white hover:bg-slate-800'
+                  : 'text-text-secondary hover:text-white hover:bg-white/10'
               )}
               onClick={() => setIsOpen(false)}
             >
@@ -94,12 +101,22 @@ export function DashboardNav() {
           ))}
           <Link
             to='/settings'
-            className='flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary hover:text-white hover:bg-slate-800 transition-smooth'
+            className='flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary hover:text-white hover:bg-white/10 transition-smooth'
             onClick={() => setIsOpen(false)}
           >
             <Settings size={20} />
             Settings
           </Link>
+          <button
+            onClick={() => {
+              onLogout?.()
+              setIsOpen(false)
+            }}
+            className='w-full flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary hover:text-white hover:bg-white/10 transition-smooth'
+          >
+            <LogOut size={20} />
+            Logout
+          </button>
         </div>
       )}
     </>

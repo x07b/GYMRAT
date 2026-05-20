@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import React from 'react'
 import { DashboardNav, GlassCard, Button } from '@/components'
 import { mockUser } from '@/utils/mockData'
 import { ChevronRight, Moon, Sun, Bell, Lock, User } from 'lucide-react'
@@ -13,7 +14,7 @@ export function Settings() {
   })
 
   return (
-    <div className='min-h-screen bg-slate-900'>
+    <div className='min-h-screen bg-background'>
       <DashboardNav />
 
       {/* Main Content */}
@@ -22,7 +23,7 @@ export function Settings() {
           {/* Header */}
           <div className='mb-12'>
             <h1 className='text-4xl font-bold text-white mb-2'>Settings ⚙️</h1>
-            <p className='text-slate-400'>Manage your account and preferences</p>
+            <p className='text-text-secondary'>Manage your account and preferences</p>
           </div>
 
           {/* Profile Section */}
@@ -38,42 +39,42 @@ export function Settings() {
                 </div>
                 <div>
                   <h3 className='text-white font-semibold text-lg'>{mockUser.name}</h3>
-                  <p className='text-slate-400 text-sm'>{mockUser.email}</p>
+                  <p className='text-text-secondary text-sm'>{mockUser.email}</p>
                 </div>
               </div>
 
               <div className='space-y-4'>
                 <div className='grid grid-cols-2 gap-4'>
                   <div>
-                    <label className='block text-slate-400 text-sm mb-2'>Age</label>
+                    <label className='block text-text-secondary text-sm mb-2'>Age</label>
                     <input
                       type='number'
                       defaultValue={mockUser.age}
-                      className='w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500'
+                      className='w-full px-4 py-2 bg-white/15 border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500'
                     />
                   </div>
                   <div>
-                    <label className='block text-slate-400 text-sm mb-2'>Weight (kg)</label>
+                    <label className='block text-text-secondary text-sm mb-2'>Weight (kg)</label>
                     <input
                       type='number'
                       defaultValue={mockUser.weight}
-                      className='w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500'
+                      className='w-full px-4 py-2 bg-white/15 border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500'
                     />
                   </div>
                   <div>
-                    <label className='block text-slate-400 text-sm mb-2'>Height (cm)</label>
+                    <label className='block text-text-secondary text-sm mb-2'>Height (cm)</label>
                     <input
                       type='number'
                       defaultValue={mockUser.height}
-                      className='w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500'
+                      className='w-full px-4 py-2 bg-white/15 border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500'
                     />
                   </div>
                   <div>
-                    <label className='block text-slate-400 text-sm mb-2'>Target Weight (kg)</label>
+                    <label className='block text-text-secondary text-sm mb-2'>Target Weight (kg)</label>
                     <input
                       type='number'
                       defaultValue={mockUser.targetWeight}
-                      className='w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500'
+                      className='w-full px-4 py-2 bg-white/15 border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500'
                     />
                   </div>
                 </div>
@@ -93,8 +94,8 @@ export function Settings() {
                 { label: 'Daily Water', value: '3L' },
                 { label: 'Weekly Workouts', value: '6 days' },
               ].map((goal, i) => (
-                <div key={i} className='flex items-center justify-between p-4 bg-slate-800/50 rounded-lg'>
-                  <span className='text-slate-300'>{goal.label}</span>
+                <div key={i} className='flex items-center justify-between p-4 bg-white/15/50 rounded-lg'>
+                  <span className='text-text-secondary'>{goal.label}</span>
                   <span className='text-white font-semibold'>{goal.value}</span>
                 </div>
               ))}
@@ -112,14 +113,14 @@ export function Settings() {
               <div className='flex items-center justify-between'>
                 <div>
                   <h3 className='text-white font-semibold'>Dark Mode</h3>
-                  <p className='text-slate-400 text-sm'>Currently {darkMode ? 'enabled' : 'disabled'}</p>
+                  <p className='text-text-secondary text-sm'>Currently {darkMode ? 'enabled' : 'disabled'}</p>
                 </div>
                 <button
                   onClick={() => setDarkMode(!darkMode)}
                   className={`relative w-14 h-8 rounded-full transition-all ${
                     darkMode
                       ? 'bg-gradient-to-r from-blue-500 to-purple-600'
-                      : 'bg-slate-700'
+                      : 'bg-white/10'
                   }`}
                 >
                   <div
@@ -140,10 +141,10 @@ export function Settings() {
             </h2>
             <GlassCard className='p-6 space-y-4'>
               {Object.entries(notifications).map(([key, value]) => (
-                <div key={key} className='flex items-center justify-between p-4 bg-slate-800/50 rounded-lg'>
+                <div key={key} className='flex items-center justify-between p-4 bg-white/15/50 rounded-lg'>
                   <div>
                     <h3 className='text-white font-semibold capitalize'>{key} Reminders</h3>
-                    <p className='text-slate-400 text-sm'>
+                    <p className='text-text-secondary text-sm'>
                       Get notified to log your {key.toLowerCase()}
                     </p>
                   </div>
@@ -173,16 +174,16 @@ export function Settings() {
               Security
             </h2>
             <GlassCard className='p-6 space-y-3'>
-              <button className='w-full flex items-center justify-between p-4 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg transition-smooth'>
-                <span className='text-slate-300'>Change Password</span>
+              <button className='w-full flex items-center justify-between p-4 bg-white/15/50 hover:bg-white/10/50 rounded-lg transition-smooth'>
+                <span className='text-text-secondary'>Change Password</span>
                 <ChevronRight size={20} className='text-slate-500' />
               </button>
-              <button className='w-full flex items-center justify-between p-4 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg transition-smooth'>
-                <span className='text-slate-300'>Two-Factor Authentication</span>
+              <button className='w-full flex items-center justify-between p-4 bg-white/15/50 hover:bg-white/10/50 rounded-lg transition-smooth'>
+                <span className='text-text-secondary'>Two-Factor Authentication</span>
                 <ChevronRight size={20} className='text-slate-500' />
               </button>
-              <button className='w-full flex items-center justify-between p-4 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg transition-smooth'>
-                <span className='text-slate-300'>Active Sessions</span>
+              <button className='w-full flex items-center justify-between p-4 bg-white/15/50 hover:bg-white/10/50 rounded-lg transition-smooth'>
+                <span className='text-text-secondary'>Active Sessions</span>
                 <ChevronRight size={20} className='text-slate-500' />
               </button>
             </GlassCard>
@@ -194,10 +195,10 @@ export function Settings() {
             <GlassCard className='p-6 bg-gradient-to-br from-purple-500/10 to-blue-500/10 border-purple-500/30'>
               <div className='mb-6'>
                 <h3 className='text-white font-semibold text-lg mb-2'>Pro Plan</h3>
-                <p className='text-slate-300 mb-4'>You're on the Pro plan with all premium features.</p>
+                <p className='text-text-secondary mb-4'>You're on the Pro plan with all premium features.</p>
                 <div className='space-y-2 mb-6'>
-                  <p className='text-slate-400 text-sm'>Next billing: February 19, 2024</p>
-                  <p className='text-slate-400 text-sm'>Amount: $9.99/month</p>
+                  <p className='text-text-secondary text-sm'>Next billing: February 19, 2024</p>
+                  <p className='text-text-secondary text-sm'>Amount: $9.99/month</p>
                 </div>
               </div>
               <div className='flex gap-4'>
