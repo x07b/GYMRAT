@@ -55,7 +55,7 @@ export function Coach() {
   }
 
   return (
-    <div className='min-h-screen bg-slate-900'>
+    <div className='min-h-screen bg-background'>
       <DashboardNav />
 
       {/* Main Content */}
@@ -64,16 +64,16 @@ export function Coach() {
           {/* Header */}
           <div className='mb-6'>
             <h1 className='text-3xl font-bold text-white mb-2'>AI Coach Chat 🤖</h1>
-            <p className='text-slate-400'>Get personalized fitness and nutrition advice</p>
+            <p className='text-text-secondary'>Get personalized fitness and nutrition advice</p>
           </div>
 
           {/* Chat Area */}
-          <div className='flex-1 overflow-y-auto mb-6 space-y-4 rounded-lg border border-slate-700 p-6'>
+          <div className='flex-1 overflow-y-auto mb-6 space-y-4 rounded-lg border border-white/10 p-6'>
             {messages.length === 0 ? (
               <div className='flex items-center justify-center h-full text-center'>
                 <div>
                   <p className='text-4xl mb-4'>🤖</p>
-                  <p className='text-slate-300'>Start a conversation with your AI coach</p>
+                  <p className='text-text-secondary'>Start a conversation with your AI coach</p>
                 </div>
               </div>
             ) : (
@@ -86,11 +86,11 @@ export function Coach() {
                     className={`max-w-xs lg:max-w-md ${
                       message.role === 'user'
                         ? 'bg-blue-600/30 border-blue-500/50'
-                        : 'bg-slate-800/50 border-slate-700/50'
+                        : 'bg-white/15/50 border-white/10/50'
                     } p-4`}
                   >
                     <p className='text-white text-sm leading-relaxed'>{message.content}</p>
-                    <p className='text-xs text-slate-400 mt-2'>
+                    <p className='text-xs text-text-secondary mt-2'>
                       {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </p>
                   </GlassCard>
@@ -102,7 +102,7 @@ export function Coach() {
           {/* Quick Questions */}
           {messages.length <= 1 && (
             <div className='mb-6'>
-              <p className='text-slate-400 text-sm mb-3'>Quick questions:</p>
+              <p className='text-text-secondary text-sm mb-3'>Quick questions:</p>
               <div className='flex flex-wrap gap-2'>
                 {quickQuestions.map((question, i) => (
                   <button
@@ -111,7 +111,7 @@ export function Coach() {
                       setInputValue(question)
                       setTimeout(() => handleSendMessage(), 100)
                     }}
-                    className='px-4 py-2 bg-slate-800/50 hover:bg-slate-700/50 text-slate-300 hover:text-white rounded-lg text-sm transition-smooth'
+                    className='px-4 py-2 bg-white/15/50 hover:bg-white/10/50 text-text-secondary hover:text-white rounded-lg text-sm transition-smooth'
                   >
                     {question}
                   </button>
@@ -122,7 +122,7 @@ export function Coach() {
 
           {/* Input Area */}
           <div className='flex gap-3'>
-            <button className='p-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 transition-smooth'>
+            <button className='p-3 rounded-lg bg-white/15 hover:bg-white/10 text-text-secondary transition-smooth'>
               <Paperclip size={20} />
             </button>
             <input
@@ -131,7 +131,7 @@ export function Coach() {
               onChange={(e) => setInputValue(e.target.value)}
               onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
               placeholder='Ask anything about your fitness journey...'
-              className='flex-1 px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500'
+              className='flex-1 px-4 py-3 bg-white/15 border border-white/10 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500'
             />
             <button
               onClick={handleSendMessage}

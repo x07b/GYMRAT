@@ -20,8 +20,8 @@ export function Button({
 
   const variantStyles = {
     primary: 'gradient-button text-white',
-    secondary: 'bg-slate-200 text-text-primary hover:bg-slate-300',
-    outline: 'border-2 border-blue-500 text-blue-500 hover:bg-blue-50',
+    secondary: 'bg-white/10 border border-white/20 text-white hover:bg-white/15',
+    outline: 'border-2 border-blue-500 text-blue-400 hover:bg-blue-500/10',
   }
 
   const sizeStyles = {

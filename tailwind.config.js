@@ -7,29 +7,33 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: "#F8FAFC",
-        card: "rgba(255,255,255,0.75)",
+        background: "#050505",
+        card: "rgba(255,255,255,0.10)",
         primary: {
           DEFAULT: "#007AFF",
           dark: "#7C3AED",
         },
         success: "#22C55E",
         warning: "#F59E0B",
+        protein: "#FF7A00",
+        carbs: "#3B82F6",
+        fat: "#A855F7",
+        hydration: "#06B6D4",
         text: {
-          primary: "#0F172A",
-          secondary: "#64748B",
+          primary: "#FFFFFF",
+          secondary: "#A1A1AA",
         },
       },
       borderRadius: {
         DEFAULT: "24px",
-        lg: "24px",
+        lg: "32px",
       },
       backdropBlur: {
-        glass: "10px",
+        glass: "20px",
       },
       boxShadow: {
-        glass: "0 8px 32px 0 rgba(31, 38, 135, 0.15)",
-        lg: "0 25px 50px -12px rgba(0, 0, 0, 0.15)",
+        glass: "0 8px 32px 0 rgba(0, 0, 0, 0.3)",
+        lg: "0 25px 50px -12px rgba(0, 0, 0, 0.5)",
       },
       fontFamily: {
         sans: ["Inter", "SF Pro Display", "system-ui", "sans-serif"],

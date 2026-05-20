@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import React, { useState } from 'react'
 import { DashboardNav, GlassCard, Button, CircularProgress } from '@/components'
 import { Plus, Minus } from 'lucide-react'
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
@@ -29,7 +30,7 @@ export function Water() {
   const percentage = (currentWater / goalWater) * 100
 
   return (
-    <div className='min-h-screen bg-slate-900'>
+    <div className='min-h-screen bg-background'>
       <DashboardNav />
 
       {/* Main Content */}
@@ -38,7 +39,7 @@ export function Water() {
           {/* Header */}
           <div>
             <h1 className='text-4xl font-bold text-white mb-2'>Hydration Tracker 💧</h1>
-            <p className='text-slate-400 mb-12'>Stay hydrated for peak performance</p>
+            <p className='text-text-secondary mb-12'>Stay hydrated for peak performance</p>
           </div>
 
           {/* Main Hydration Card */}
@@ -94,7 +95,7 @@ export function Water() {
                 type='number'
                 value={currentWater}
                 onChange={(e) => setCurrentWater(Math.max(0, parseFloat(e.target.value) || 0))}
-                className='flex-1 px-4 py-3 bg-white/10 border border-slate-600 rounded-lg text-white text-center focus:outline-none focus:ring-2 focus:ring-blue-500'
+                className='flex-1 px-4 py-3 bg-white/10 border border-white/15 rounded-lg text-white text-center focus:outline-none focus:ring-2 focus:ring-blue-500'
                 placeholder='Liters'
                 step='0.1'
                 min='0'
@@ -136,7 +137,7 @@ export function Water() {
           <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
             <GlassCard className='p-6'>
               <h3 className='text-white font-semibold mb-4'>💡 Hydration Tips</h3>
-              <ul className='space-y-2 text-slate-300 text-sm'>
+              <ul className='space-y-2 text-text-secondary text-sm'>
                 <li>✓ Drink water with meals</li>
                 <li>✓ Keep a water bottle with you</li>
                 <li>✓ Drink water before, during, and after workouts</li>
@@ -146,7 +147,7 @@ export function Water() {
 
             <GlassCard className='p-6'>
               <h3 className='text-white font-semibold mb-4'>⚡ Why Stay Hydrated?</h3>
-              <ul className='space-y-2 text-slate-300 text-sm'>
+              <ul className='space-y-2 text-text-secondary text-sm'>
                 <li>✓ Better workout performance</li>
                 <li>✓ Improved recovery</li>
                 <li>✓ Enhanced metabolism</li>

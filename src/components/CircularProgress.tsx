@@ -45,7 +45,7 @@ export function CircularProgress({
           cy={sizeMap[size] / 2}
           r={radius}
           fill='none'
-          stroke='#E2E8F0'
+          stroke='#ffffff20'
           strokeWidth='6'
         />
         <circle

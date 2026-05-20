@@ -59,7 +59,7 @@ export function SignUp() {
                   value={formData.name}
                   onChange={handleChange}
                   placeholder='John Doe'
-                  className='w-full pl-12 pr-4 py-3 bg-white/50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500'
+                  className='w-full pl-12 pr-4 py-3 bg-white/100 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500'
                   required
                 />
               </div>
@@ -76,7 +76,7 @@ export function SignUp() {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder='you@example.com'
-                  className='w-full pl-12 pr-4 py-3 bg-white/50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500'
+                  className='w-full pl-12 pr-4 py-3 bg-white/100 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500'
                   required
                 />
               </div>
@@ -93,7 +93,7 @@ export function SignUp() {
                   value={formData.password}
                   onChange={handleChange}
                   placeholder='••••••••'
-                  className='w-full pl-12 pr-12 py-3 bg-white/50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500'
+                  className='w-full pl-12 pr-12 py-3 bg-white/100 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500'
                   required
                 />
                 <button
@@ -117,7 +117,7 @@ export function SignUp() {
                   value={formData.confirmPassword}
                   onChange={handleChange}
                   placeholder='••••••••'
-                  className='w-full pl-12 pr-12 py-3 bg-white/50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500'
+                  className='w-full pl-12 pr-12 py-3 bg-white/100 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500'
                   required
                 />
               </div>

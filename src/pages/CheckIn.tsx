@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import React, { useState } from 'react'
 import { DashboardNav, GlassCard, Button } from '@/components'
 import { CheckCircle, Heart } from 'lucide-react'
 
@@ -35,7 +36,7 @@ export function CheckIn() {
   ].filter(Boolean)
 
   return (
-    <div className='min-h-screen bg-slate-900'>
+    <div className='min-h-screen bg-background'>
       <DashboardNav />
 
       {/* Main Content */}
@@ -44,7 +45,7 @@ export function CheckIn() {
           {/* Header */}
           <div className='mb-12'>
             <h1 className='text-4xl font-bold text-white mb-2'>Daily Check-In ✅</h1>
-            <p className='text-slate-400'>How was your day? Let's review your progress</p>
+            <p className='text-text-secondary'>How was your day? Let's review your progress</p>
           </div>
 
           {/* Progress Summary */}
@@ -55,7 +56,7 @@ export function CheckIn() {
             </div>
             {completedItems.length > 0 ? (
               <div>
-                <p className='text-slate-300 mb-4'>Great progress today! You completed:</p>
+                <p className='text-text-secondary mb-4'>Great progress today! You completed:</p>
                 <div className='flex flex-wrap gap-3'>
                   {completedItems.map((item, i) => (
                     <div key={i} className='flex items-center gap-2 px-4 py-2 bg-green-500/20 rounded-lg'>
@@ -66,7 +67,7 @@ export function CheckIn() {
                 </div>
               </div>
             ) : (
-              <p className='text-slate-300'>Start checking off your goals below!</p>
+              <p className='text-text-secondary'>Start checking off your goals below!</p>
             )}
           </GlassCard>
 
@@ -79,7 +80,7 @@ export function CheckIn() {
                   <span className='text-4xl'>💧</span>
                   <div>
                     <h3 className='text-white font-semibold text-lg'>Did you drink enough water?</h3>
-                    <p className='text-slate-400 text-sm'>Target: 3L daily</p>
+                    <p className='text-text-secondary text-sm'>Target: 3L daily</p>
                   </div>
                 </div>
                 <button
@@ -87,7 +88,7 @@ export function CheckIn() {
                   className={`relative w-14 h-8 rounded-full transition-all ${
                     checkInData.water
                       ? 'bg-gradient-to-r from-blue-500 to-blue-600'
-                      : 'bg-slate-700'
+                      : 'bg-white/10'
                   }`}
                 >
                   <div
@@ -106,7 +107,7 @@ export function CheckIn() {
                   <span className='text-4xl'>🍽️</span>
                   <div>
                     <h3 className='text-white font-semibold text-lg'>Did you hit your calorie goal?</h3>
-                    <p className='text-slate-400 text-sm'>Target: 3000 kcal daily</p>
+                    <p className='text-text-secondary text-sm'>Target: 3000 kcal daily</p>
                   </div>
                 </div>
                 <button
@@ -114,7 +115,7 @@ export function CheckIn() {
                   className={`relative w-14 h-8 rounded-full transition-all ${
                     checkInData.calories
                       ? 'bg-gradient-to-r from-orange-500 to-red-500'
-                      : 'bg-slate-700'
+                      : 'bg-white/10'
                   }`}
                 >
                   <div
@@ -133,7 +134,7 @@ export function CheckIn() {
                   <span className='text-4xl'>💪</span>
                   <div>
                     <h3 className='text-white font-semibold text-lg'>Did you train today?</h3>
-                    <p className='text-slate-400 text-sm'>Keep your streak going</p>
+                    <p className='text-text-secondary text-sm'>Keep your streak going</p>
                   </div>
                 </div>
                 <button
@@ -141,7 +142,7 @@ export function CheckIn() {
                   className={`relative w-14 h-8 rounded-full transition-all ${
                     checkInData.workout
                       ? 'bg-gradient-to-r from-red-500 to-pink-500'
-                      : 'bg-slate-700'
+                      : 'bg-white/10'
                   }`}
                 >
                   <div
@@ -167,7 +168,7 @@ export function CheckIn() {
                     className={`text-4xl p-4 rounded-lg transition-all ${
                       checkInData.mood === emoji
                         ? 'bg-blue-500/30 border-2 border-blue-500 scale-110'
-                        : 'bg-slate-800/50 hover:bg-slate-800'
+                        : 'bg-white/15/50 hover:bg-white/15'
                     }`}
                   >
                     {emoji}
@@ -188,11 +189,11 @@ export function CheckIn() {
                     step='0.5'
                     value={checkInData.sleep}
                     onChange={(e) => setCheckInData({ ...checkInData, sleep: parseFloat(e.target.value) })}
-                    className='flex-1 h-3 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500'
+                    className='flex-1 h-3 bg-white/10 rounded-lg appearance-none cursor-pointer accent-blue-500'
                   />
                   <div className='text-center min-w-12'>
                     <p className='text-3xl font-bold text-blue-400'>{checkInData.sleep}</p>
-                    <p className='text-xs text-slate-400'>hours</p>
+                    <p className='text-xs text-text-secondary'>hours</p>
                   </div>
                 </div>
               </label>
@@ -206,7 +207,7 @@ export function CheckIn() {
                   value={checkInData.notes}
                   onChange={(e) => setCheckInData({ ...checkInData, notes: e.target.value })}
                   placeholder='How did you feel today? Any challenges or victories to note...'
-                  className='w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none'
+                  className='w-full px-4 py-3 bg-white/15 border border-white/10 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none'
                   rows={4}
                 />
               </label>
@@ -220,9 +221,9 @@ export function CheckIn() {
 
           {/* Streak Card */}
           <GlassCard className='mt-8 p-8 text-center bg-gradient-to-br from-purple-500/10 to-pink-500/10 border-purple-500/30'>
-            <p className='text-slate-400 mb-2'>Current Streak</p>
+            <p className='text-text-secondary mb-2'>Current Streak</p>
             <p className='text-5xl font-bold gradient-text mb-2'>12 Days 🔥</p>
-            <p className='text-slate-400'>Keep it up! You're on fire!</p>
+            <p className='text-text-secondary'>Keep it up! You're on fire!</p>
           </GlassCard>
         </div>
       </div>

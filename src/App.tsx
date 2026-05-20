@@ -1,8 +1,6 @@
 import React from 'react'
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
-import { Landing } from '@/pages/Landing'
-import { SignIn } from '@/pages/SignIn'
-import { SignUp } from '@/pages/SignUp'
+import { Login } from '@/pages/Login'
 import { Dashboard } from '@/pages/Dashboard'
 import { Nutrition } from '@/pages/Nutrition'
 import { Water } from '@/pages/Water'
@@ -12,27 +10,30 @@ import { Coach } from '@/pages/Coach'
 import { CheckIn } from '@/pages/CheckIn'
 import { Settings } from '@/pages/Settings'
 
+const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
+  const isAuthenticated = localStorage.getItem('gainai_auth')
+  return isAuthenticated ? <>{children}</> : <Navigate to='/login' replace />
+}
+
 export default function App() {
   return (
     <Router>
       <Routes>
-        {/* Public Routes */}
-        <Route path='/' element={<Landing />} />
-        <Route path='/signin' element={<SignIn />} />
-        <Route path='/signup' element={<SignUp />} />
+        {/* Auth Routes */}
+        <Route path='/login' element={<Login />} />
 
         {/* Protected Routes */}
-        <Route path='/dashboard' element={<Dashboard />} />
-        <Route path='/nutrition' element={<Nutrition />} />
-        <Route path='/water' element={<Water />} />
-        <Route path='/workouts' element={<Workouts />} />
-        <Route path='/progress' element={<Progress />} />
-        <Route path='/coach' element={<Coach />} />
-        <Route path='/checkin' element={<CheckIn />} />
-        <Route path='/settings' element={<Settings />} />
+        <Route path='/dashboard' element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+        <Route path='/nutrition' element={<ProtectedRoute><Nutrition /></ProtectedRoute>} />
+        <Route path='/water' element={<ProtectedRoute><Water /></ProtectedRoute>} />
+        <Route path='/workouts' element={<ProtectedRoute><Workouts /></ProtectedRoute>} />
+        <Route path='/progress' element={<ProtectedRoute><Progress /></ProtectedRoute>} />
+        <Route path='/coach' element={<ProtectedRoute><Coach /></ProtectedRoute>} />
+        <Route path='/checkin' element={<ProtectedRoute><CheckIn /></ProtectedRoute>} />
+        <Route path='/settings' element={<ProtectedRoute><Settings /></ProtectedRoute>} />
 
         {/* Fallback */}
-        <Route path='*' element={<Navigate to='/' replace />} />
+        <Route path='*' element={<Navigate to='/login' replace />} />
       </Routes>
     </Router>
   )

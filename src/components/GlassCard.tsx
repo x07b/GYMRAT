@@ -14,7 +14,7 @@ export function GlassCard({
   return (
     <div
       className={cn(
-        'glass p-6',
+        'bg-white/8 backdrop-blur-glass border border-white/8 rounded-lg shadow-glass p-6',
         hoverable && 'hover-scale cursor-pointer',
         className
       )}
